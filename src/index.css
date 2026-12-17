@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1a1b1c;
+  font-family: "Manrope", sans-serif;
+}
+
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button, input {
+    font-family: inherit;
+}

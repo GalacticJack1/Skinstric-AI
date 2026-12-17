@@ -1,0 +1,91 @@
+.home-wrapper {
+}
+
+.hero-section {
+  height: calc(100vh - 76px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.headline-container {
+  color: #1a1b1c;
+}
+
+.headline {
+  font-size: clamp(40px, 7vw, 100px);
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.diamond {
+  position: absolute;
+  height: 604px;
+  width: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.diamond-left {
+  left: 0;
+}
+
+.diamond-right {
+  right: 0;
+}
+
+.btn {
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  gap: 12px;
+}
+
+.btn-wrapper-left { 
+  text-align: center;
+  left: 56px;
+}
+
+.btn-wrapper-right {
+  text-align: center;
+  right: 56px;
+}
+
+.hero-button {
+    font-size: 14px;
+    font-weight: 400;
+    font-family: inherit;
+    color: #1a1b1c;
+    cursor: pointer;
+}
+
+
+.hero-button img {
+    transition: transform 200ms ease;
+    height: 36px;
+}
+
+.hero-button:hover img {
+    transform: scale(1.2);
+}
+
+.btn-wrapper-left,
+.btn-wrapper-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.explainfont {
+    left: 24px;
+    bottom: 36px;
+    position: absolute;
+
+}
