@@ -12,6 +12,7 @@
 
 .headline-container {
   color: #1a1b1c;
+  position: static;
 }
 
 .headline {
@@ -48,7 +49,7 @@
   gap: 12px;
 }
 
-.btn-wrapper-left { 
+.btn-wrapper-left {
   text-align: center;
   left: 56px;
 }
@@ -59,33 +60,130 @@
 }
 
 .hero-button {
-    font-size: 14px;
-    font-weight: 400;
-    font-family: inherit;
-    color: #1a1b1c;
-    cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: inherit;
+  color: #1a1b1c;
+  cursor: pointer;
 }
 
-
 .hero-button img {
-    transition: transform 200ms ease;
-    height: 36px;
+  transition: transform 200ms ease;
+  height: 36px;
 }
 
 .hero-button:hover img {
-    transform: scale(1.2);
+  transform: scale(1.2);
 }
 
 .btn-wrapper-left,
 .btn-wrapper-right {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .explainfont {
-    left: 24px;
-    bottom: 36px;
-    position: absolute;
+  left: 24px;
+  bottom: 36px;
+  position: absolute;
+}
 
+.headline-top,
+.headline-bottom {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.mobile-background {
+  display: none;
+}
+
+.subtext-wrapper {
+  position: absolute;
+  left: 24px;
+  bottom: 36px;
+  max-width: 320px;
+}
+
+.headline-subtext {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.enter-btn-wrapper {
+  display: none;
+}
+
+
+@media (max-width: 1024px) {
+  .left-page-container,
+  .right-page-container {
+    display: none;
+  }
+
+  .mobile-background {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: 0;
+  }
+
+  .rectangle {
+    margin: 0 auto;
+    align-items: center;
+    position: absolute;
+    transform: translateY(0);
+    transform: translateX(0);
+    pointer-events: none;
+  }
+
+
+.hero-section {
+  flex-direction: column;
+  gap: 16px;
+}
+
+.headline-subtext {
+  text-align: center;
+  text-transform: none;
+  color: #888;
+  font-size: 16px;
+}
+
+.subtext-wrapper {
+  position: static;
+  max-width: 300px;
+  z-index: 1;
+}
+
+.enter-btn-wrapper {
+  display: flex;
+}
+
+.enter-btn {
+  border: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  display: flex;
+  gap: 12px;
+  transition: transform 200ms ease;
+}
+
+.enter-btn:hover {
+transform: scale(1.2);
+}
+
+.enter-text {
+
+}
 }

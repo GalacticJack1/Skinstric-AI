@@ -54,8 +54,13 @@
   color: white;
   font-size: 10px;
   box-shadow: 0 1px 3px;
-  padding: 0 12px;
+  padding-left:16px;
+  padding-right: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
   border: none;
+  margin-left: 16px;
+  margin-right: 16px;
 }
 
 .code-btn:disabled {

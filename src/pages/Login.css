@@ -1,0 +1,15 @@
+.login-wrapper {
+    left: 36px;
+    top: 64px;
+    text-align: left;
+    position: absolute;
+    
+}
+
+.boldtext {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    
+}

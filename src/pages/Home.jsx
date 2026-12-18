@@ -4,33 +4,120 @@ import DiamondLeft from '../skinstric assets/000/Rectangle 2779.svg'
 import ArrowLeft from '../skinstric assets/000/buttin-icon-shrunk-left.svg'
 import ArrowRight from '../skinstric assets/000/buttin-icon-shrunk-right.svg'
 import Explaination from '../skinstric assets/000/explanationfont.svg'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
+import { useRef } from 'react'
+import Rec1 from '../skinstric assets/000/Rectangle 1.svg'
+import Rec2 from '../skinstric assets/000/Rectangle 2.svg'
+import Rec3 from '../skinstric assets/000/Rectangle 3.svg'
+
+gsap.registerPlugin(useGSAP)
 
 const Home = () => {
+    const headlineRef = useRef(null)
+    const { contextSafe } = useGSAP()
+    const topRef = useRef(null)
+    const bottomRef = useRef(null)
+    const leftPageRef = useRef(null)
+    const rightPageRef = useRef(null)
+
+    useGSAP(() => {
+        gsap.from(headlineRef.current, {
+            opacity: 0,
+            y: 50,
+            duration: 2,
+            ease: "power2.out"
+        })
+    })
+
+
+    const moveHeadline = contextSafe((distance) => {
+        const difference = (topRef.current.offsetWidth - bottomRef.current.offsetWidth) / 2
+
+        const timeline = gsap.timeline()
+
+        timeline.to(topRef.current, {
+            x: distance,
+            duration: 0.7,
+            ease: "power2.inOut",
+            overwrite: "auto"
+        }, 0)
+
+        timeline.to(bottomRef.current, {
+            x: distance + difference * Math.sign(distance),
+            duration: 0.7,
+            ease: "power2.inOut",
+            overwrite: "auto"
+        }, 0)
+
+        timeline.to(leftPageRef.current, {
+            autoAlpha: distance < 0 ? 0 : 1,
+            duration: 0.7,
+            ease: "power2.inOut",
+            overwrite: "auto"
+        }, 0)
+
+        timeline.to(rightPageRef.current, {
+            autoAlpha: distance > 0 ? 0 : 1,
+            duration: 0.7,
+            ease: "power2.inOut",
+            overwrite: "auto"
+        }, 0)
+    })
+
+
+
+
     return (
-    <main className="home-wrapper">
-        <section className='hero-section'>
-            <img src={DiamondLeft} className='diamond diamond-left' alt='' />
-            <div className="btn-wrapper-left">
-                <button className='btn hero-button'>
-                <img src={ArrowLeft} alt="" />
-               <span> DISCOVER A.I.</span>
-                </button>
-            </div>
-            <div className="headline-container">
-                <h1 className='headline'>
-                    Sophisticated <br/> skincare
-                </h1>
-            </div>
-            <div className="btn-wrapper-right">
-                <button className='btn hero-button'>
-                    <span>TAKE TEST</span>
-                <img src={ArrowRight} alt="" />                
-                </button>
-            </div>
-            <img src={DiamondRight} className='diamond diamond-right' alt='' />
-             <img src={Explaination} className='explainfont' alt="" />
-        </section>
-    </main>
+        <main className="home-wrapper">
+            <section className='hero-section'>
+                <div className="left-page-container"
+                    ref={leftPageRef}>
+                    <img src={DiamondLeft} className='diamond diamond-left' alt='' />
+                    <div className="btn-wrapper-left">
+                        <button className='btn hero-button'
+                            onMouseEnter={() => moveHeadline(200)}
+                            onMouseLeave={() => moveHeadline(0)}
+                        >
+                            <img src={ArrowLeft} alt="" />
+                            <span> DISCOVER A.I.</span>
+                        </button>
+                    </div>
+                </div>
+                <div className="headline-container" ref={headlineRef}>
+                    <h1 className='headline'>
+                        <span className='headline-top' ref={topRef}>Sophisticated </span>
+                        <span className='headline-bottom' ref={bottomRef}>skincare</span>
+                    </h1>
+                </div>
+                <div className="subtext-wrapper">
+                    <p className="headline-subtext">SKINSTRIC DEVELOPED AN A.I. THAT CREATES A HIGHLY-PERSONALIZED ROUTINE TAILORED TO WHAT YOUR SKIN NEEDS.</p>
+                </div>
+                <div className="enter-btn-wrapper">
+                    <button className="enter-btn">
+                        <span className="enter-text" >ENTER EXPERIENCE</span>
+                        <img src={ArrowRight} alt="" />
+                    </button>
+                </div>
+                <div className="right-page-container"
+                    ref={rightPageRef}>
+                    <div className="btn-wrapper-right">
+                        <button className='btn hero-button'
+                            onMouseEnter={() => moveHeadline(-200)}
+                            onMouseLeave={() => moveHeadline(0)}>
+                            <span>TAKE TEST</span>
+                            <img src={ArrowRight} alt="" />
+                        </button>
+                    </div>
+                    <img src={DiamondRight} className='diamond diamond-right' alt='' />
+                </div>
+                <div className="mobile-background">
+                    <img className="rectangle" src={Rec1} alt="" />
+                    <img className="rectangle" src={Rec2} alt="" />
+                    <img className="rectangle" src={Rec3} alt="" />
+                </div>
+            </section>
+        </main>
     )
 }
 
