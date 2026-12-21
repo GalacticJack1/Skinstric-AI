@@ -25,7 +25,7 @@
 .camera-wrapper {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-evenly;
   position: relative;
   margin-bottom: 120px;
   flex-direction: row;
@@ -66,9 +66,10 @@
 }
 
 .scan-btn {
-  position: absolute;
   width: 136px;
   height: 136px;
+  z-index: 1;
+  transition: ease 200ms;
 }
 
 .gallery-wrapper {
@@ -82,4 +83,210 @@
 .gallery-container {
   width: 482px;
   height: 482px;
+}
+
+.scan-container,
+.gallery-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-button-wrapper {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+}
+
+.gallery-btn {
+  width: 136px;
+  height: 136px;
+  z-index: 1;
+  transition: ease 200ms;
+}
+
+.scan-btn:hover,
+.gallery-btn:hover {
+  transform: scale(1.2);
+}
+
+.button-wrapper {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.back-wrapper {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  display: flex;
+  gap: 16px;
+  position: absolute;
+  bottom: 24px;
+  left: 36px;
+}
+
+.hero-button {
+  transition: transform 200ms ease;
+  height: 36px;
+}
+
+.hero-button:hover {
+  transform: scale(1.2);
+}
+
+.back-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mobile-back-btn {
+  display: none;
+}
+
+.scan-icon-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-pointer-wrapper {
+  position: absolute;
+  top: -40px;
+  left: 100px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.right-stick {
+  display: block;
+}
+
+.scan-label {
+  text-align: left;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.gallery-icon-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.left-pointer-wrapper {
+  position: absolute;
+  bottom: -40px;
+  right: 100px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.left-stick {
+  display: block;
+  width: 72px;
+}
+
+.gallery-label {
+  text-align: right;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.preview-wrapper {
+  position: absolute;
+  top: 90px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.preview-text {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.preview-box {
+  width: 128px;
+  height: 128px;
+  border: #d1d1d1 1px solid;
+  overflow: hidden;
+}
+
+.preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .camera-wrapper {
+    flex-direction: column;
+  }
+
+  .page-wrapper {
+    position: relative;
+  }
+
+  .preview-box {
+    width: 96px;
+    height: 96px;
+  }
+
+  .rectangle1 {
+    width: 190px;
+    height: 190px;
+  }
+
+  .rectangle2 {
+    width: 230px;
+    height: 230px;
+  }
+
+  .rectangle3 {
+    width: 270px;
+    height: 270px;
+  }
+
+  .gallery-btn{
+    width: 100px;
+    height: 100px;
+  }
+  .scan-btn {
+    width: 100px;
+    height: 100px;
+  }
+
+  .gallery-container, .scan-container {
+  width: 270px;
+  height: 270px;
+}
+
+.imaging-wrapper {
+  left: 36px;
+  top: 8pxpx;
+  text-align: left;
+  position: absolute;
+}
+
 }
