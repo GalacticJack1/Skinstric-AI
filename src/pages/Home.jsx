@@ -3,13 +3,13 @@ import DiamondRight from '../skinstric assets/000/Rectangle 2778.svg'
 import DiamondLeft from '../skinstric assets/000/Rectangle 2779.svg'
 import ArrowLeft from '../skinstric assets/000/buttin-icon-shrunk-left.svg'
 import ArrowRight from '../skinstric assets/000/buttin-icon-shrunk-right.svg'
-import Explaination from '../skinstric assets/000/explanationfont.svg'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { useRef } from 'react'
 import Rec1 from '../skinstric assets/000/Rectangle 1.svg'
 import Rec2 from '../skinstric assets/000/Rectangle 2.svg'
 import Rec3 from '../skinstric assets/000/Rectangle 3.svg'
+import { Link } from 'react-router-dom'
 
 gsap.registerPlugin(useGSAP)
 
@@ -94,27 +94,28 @@ const Home = () => {
                     <p className="headline-subtext">SKINSTRIC DEVELOPED AN A.I. THAT CREATES A HIGHLY-PERSONALIZED ROUTINE TAILORED TO WHAT YOUR SKIN NEEDS.</p>
                 </div>
                 <div className="enter-btn-wrapper">
-                    <button className="enter-btn">
+                    <Link to="/login" className="enter-btn">
                         <span className="enter-text" >ENTER EXPERIENCE</span>
                         <img src={ArrowRight} alt="" />
-                    </button>
+                    </Link>
                 </div>
                 <div className="right-page-container"
                     ref={rightPageRef}>
                     <div className="btn-wrapper-right">
-                        <button className='btn hero-button'
+                        <Link to="/login"
+                            className='btn hero-button'
                             onMouseEnter={() => moveHeadline(-200)}
                             onMouseLeave={() => moveHeadline(0)}>
                             <span>TAKE TEST</span>
                             <img src={ArrowRight} alt="" />
-                        </button>
+                        </Link>
                     </div>
                     <img src={DiamondRight} className='diamond diamond-right' alt='' />
                 </div>
                 <div className="mobile-background">
-                    <img className="rectangle" src={Rec1} alt="" />
-                    <img className="rectangle" src={Rec2} alt="" />
-                    <img className="rectangle" src={Rec3} alt="" />
+                    <img className="rectangle rectangle1" src={Rec1} alt="" />
+                    <img className="rectangle rectangle2" src={Rec2} alt="" />
+                    <img className="rectangle rectangle3" src={Rec3} alt="" />
                 </div>
             </section>
         </main>

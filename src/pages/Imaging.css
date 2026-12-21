@@ -1,0 +1,85 @@
+.page-wrapper {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.imaging-wrapper {
+  left: 36px;
+  top: 64px;
+  text-align: left;
+  position: absolute;
+}
+.boldtext {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.camera-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 120px;
+  flex-direction: row;
+  width: 100%;
+}
+
+.Scan-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-wrapper {
+  position: absolute;
+  top: -75px;
+  right: 7px;
+}
+
+.scan-container {
+  width: 482px;
+  height: 482px;
+}
+
+.rectangle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.scan-button-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-btn {
+  position: absolute;
+  width: 136px;
+  height: 136px;
+}
+
+.gallery-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-container {
+  width: 482px;
+  height: 482px;
+}

@@ -1,15 +1,273 @@
-.login-wrapper {
-    left: 36px;
-    top: 64px;
-    text-align: left;
-    position: absolute;
-    
+.page-wrapper {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  text-align: center;
+  overflow: hidden;
 }
 
+.login-wrapper {
+  left: 36px;
+  top: 64px;
+  text-align: left;
+  position: absolute;
+}
 .boldtext {
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
-    
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 160px;
+  width: 100%;
+  height: 100%;
+}
+
+.bg-text {
+  font-size: 14px;
+  color: gray;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+.login-input {
+  border: none;
+  outline: none;
+  text-align: center;
+  background: transparent;
+  border-bottom: 1px solid;
+  color: #1a1b1c;
+  font-size: 60px;
+  cursor: text;
+  z-index: 10;
+  width: min(372px, 85vw);
+  letter-spacing: -3.36px;
+  font-weight: 400;
+}
+
+.login-input:focus {
+  outline: none;
+}
+
+.rectangle {
+  margin: 0 auto;
+  align-items: center;
+  position: absolute;
+  transform: translateY(0);
+  transform: translateX(0);
+  pointer-events: none;
+}
+
+.rectangle1 {
+  width: 602px;
+  height: 602px;
+}
+.rectangle2 {
+  width: 682px;
+  height: 682px;
+}
+.rectangle3 {
+  width: 762px;
+  height: 762px;
+}
+
+.back-wrapper {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  display: flex;
+  gap: 16px;
+  position: absolute;
+  bottom: 24px;
+  left: 36px;
+}
+
+.back-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-button {
+  transition: transform 200ms ease;
+  height: 36px;
+}
+
+.hero-button:hover {
+  transform: scale(1.2);
+}
+
+.processing-wrapper {
+}
+
+.processing-text {
+  color: gray;
+}
+
+.thank-you-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
+}
+
+.thank-you-text {
+  color: #1a1b1c;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.proceed-text {
+  font-size: 18px;
+  color: gray;
+  font-weight: 600;
+}
+
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #aaa;
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.backing-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.proceed-button-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  flex-direction: row;
+  bottom: 24px;
+  right: 36px;
+  animation: slideRight 1.2s ease forwards;
+}
+
+.proceed-button-text {
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 20px;
+}
+
+@keyframes slideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.input-label-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  color: #ff3333;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.mobile-back-btn {
+  display: none;
+}
+
+.back-wrapper {
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .rectangle1 {
+    width: 320px;
+    height: 320px;
+  }
+  .rectangle2 {
+    width: 400px;
+    height: 400px;
+  }
+  .rectangle3 {
+    width: 480px;
+    height: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-input {
+    font-size: clamp(28px,10vw,48px);
+  }
+
+  .back-wrapper {
+    bottom: 160px;
+  }
+
+  .mobile-back-btn {
+    display: flex;
+    position: absolute;
+    height: 64px;
+  }
+
+  .hero-button {
+    display: none;
+  }
+  
+  .proceed-button-wrapper {
+    bottom: 160px;
+  }
+
+  .proceed-button-text {
+    transform: translateX(10px);
+    font-size: 11px;
+  }
 }

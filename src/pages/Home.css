@@ -183,7 +183,28 @@
 transform: scale(1.2);
 }
 
+.btn,
+.enter-btn {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
 .enter-text {
+  font-size: 12px;
+  font-weight: 700;
+}
 
 }
+
+@media (max-width: 640px) {
+    .rectangle1 {
+   width: 350px;
+  }
+    .rectangle2 {
+   width: 420px;
+  }
+    .rectangle3 {
+   display: none;
+  }
+
 }
