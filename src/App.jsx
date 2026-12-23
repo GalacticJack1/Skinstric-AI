@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Imaging from './pages/Imaging'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Analysis from './pages/Analysis'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -17,6 +18,7 @@ function App() {
       <Route path ="/" element={<Home />} />
       <Route path ="/login" element={<Login />} />
       <Route path ="/imaging" element ={<Imaging />} />
+      <Route path ="/analysis" element ={<Analysis />} />
     </Routes>
   
     </BrowserRouter>

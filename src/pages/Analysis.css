@@ -1,0 +1,149 @@
+.page-wrapper {  
+  text-align: left;
+  position: relative;
+}
+
+.header-wrapper {
+  position: absolute;
+  top: -1px;
+  left: 8px;
+  text-align: left;
+}
+
+.header-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.header-subtext {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.analysis-wrapper {
+  height: 78.3vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.analysis-inner-wrapper {
+  position: relative;
+}
+
+.diamond-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.diamond-inner-wrapper {
+  position: absolute;
+  transition: all 400ms;
+  width: 400px;
+  height: 400px;
+  opacity: 0;
+}
+
+.grid-wrapper {
+  position: relative;
+  z-index: 10;
+  grid-template-columns: 3;
+  grid-row: 3;
+  gap: 0;
+}
+
+.grid-button-wrapper-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column-start: 2;
+}
+
+.grid-button-demo {
+  width: 153.88px;
+  height: 153.88px;
+  background: darkgray;
+  rotate: 45deg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 24px;
+  transition: 300ms;
+  text-decoration: none;
+}
+
+.grid-button {
+  width: 153.88px;
+  height: 153.88px;
+  background: darkgray;
+  rotate: 45deg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px;
+  cursor: not-allowed;
+  font-weight: 600;
+  line-height: 24px;
+  transition: 300ms;
+  text-decoration: none;
+}
+
+.grid-button:hover {
+  background: gray;
+}
+
+.button-text {
+  rotate: -45deg;
+}
+
+.grid-button-wrapper-cos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-row-start: 2;
+  grid-column-start: 1;
+}
+
+.grid-button-wrapper-skin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-row-start: 2;
+  grid-column-start: 3;
+}
+
+.grid-button-wrapper-weather {
+ display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-row-start: 2;
+  grid-column-start: 2;
+}
+
+.back-summary-row {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    background: white;
+    position: static;
+    bottom: 0;
+    margin-bottom: 0;
+}
+
+.back-summary-button-wrapper {
+    display: flex;
+    justify-content: space-between;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-left: 36px;
+    padding-right: 36px;
+}
