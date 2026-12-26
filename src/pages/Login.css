@@ -1,12 +1,16 @@
-
-.page-wrapper {
-  min-height: 90vh;
+.login-page-wrapper {
+  height: calc(100dvh - 76px);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   background: white;
   overflow: hidden;
+}
+
+.login-page-wrapper .input-wrapper {
+  transform: translateY(-80px);
 }
 
 .login-wrapper {
@@ -23,7 +27,7 @@
 }
 
 .input-wrapper {
-flex: 1;
+  flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -60,54 +64,23 @@ flex: 1;
   outline: none;
 }
 
-.rectangle {
-  margin: 0 auto;
-  align-items: center;
+.login-rectangle {
   position: absolute;
-  transform: translateY(0);
-  transform: translateX(0);
+  height: auto;
   pointer-events: none;
+  flex-shrink: 0;
 }
 
-.rectangle1 {
+.login-rectangle1 {
   width: 602px;
-  height: 602px;
 }
-.rectangle2 {
+
+.login-rectangle2 {
   width: 682px;
-  height: 682px;
 }
-.rectangle3 {
+
+.login-rectangle3 {
   width: 762px;
-  height: 762px;
-}
-
-.back-wrapper {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  display: flex;
-  gap: 16px;
-  position: absolute;
-  bottom: 24px;
-  left: 36px;
-}
-
-.back-text {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.hero-button {
-  transition: transform 200ms ease;
-  height: 36px;
-}
-
-.hero-button:hover {
-  transform: scale(1.2);
-}
-
-.processing-wrapper {
 }
 
 .processing-text {
@@ -170,25 +143,8 @@ flex: 1;
 
 .backing-wrapper {
   width: 100%;
-  height: 100%;
   position: relative;
-}
-
-.proceed-button-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  flex-direction: row;
-  bottom: 24px;
-  right: 36px;
-  animation: slideRight 1.2s ease forwards;
-}
-
-.proceed-button-text {
-  font-size: 14px;
-  font-weight: 600;
-  margin-right: 20px;
+  z-index: 1;
 }
 
 @keyframes slideRight {
@@ -217,57 +173,118 @@ flex: 1;
   font-weight: 400;
 }
 
-.mobile-back-btn {
+.login-navigation {
+  position: absolute;
+  bottom: 24px;
+  left: 36px;
+  right: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.login-back-button,
+.login-proceed-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  border: none;
+  background: transparent;
+  color: #1a1b1c;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-nav-arrow {
+  height: 56px;
+  transition: transform 200ms ease;
+}
+
+.login-back-button:hover .login-nav-arrow,
+.login-proceed-button:hover .login-nav-arrow {
+  transform: scale(1.2);
+}
+
+.login-mobile-diamond {
   display: none;
 }
 
-.back-wrapper {
-    border: none;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
+.login-proceed-button {
+  animation: slideRight 1.2s ease forwards;
 }
 
+.login-back-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 @media (max-width: 768px) {
-  .rectangle1 {
-    width: 320px;
-    height: 320px;
+  .login-page-wrapper .input-wrapper {
+    transform: translateY(-80px);
   }
-  .rectangle2 {
-    width: 400px;
-    height: 400px;
+
+  .login-navigation {
+    bottom: 24px;
+    left: 36px;
+    right: 36px;
   }
-  .rectangle3 {
-    width: 480px;
-    height: 480px;
+
+  .login-nav-arrow {
+    height: 56px;
+  }
+
+  .login-rectangle1 {
+    width: min(70vw, 602px);
+  }
+
+  .login-rectangle2 {
+    width: min(80vw, 682px);
+  }
+
+  .login-rectangle3 {
+    width: min(90vw, 762px);
   }
 }
 
 @media (max-width: 640px) {
   .login-input {
-    font-size: clamp(28px,10vw,48px);
+    font-size: clamp(28px, 10vw, 48px);
   }
 
-  .back-wrapper {
-    bottom: 160px;
+  .login-navigation {
+    bottom: 15%;
+    left: 24px;
+    right: 24px;
   }
 
-  .mobile-back-btn {
-    display: flex;
-    position: absolute;
+  .login-back-button,
+  .login-proceed-button {
+    width: 64px;
     height: 64px;
+    font-size: 11px;
+    gap: 0;
   }
 
-  .hero-button {
+  .login-nav-arrow {
     display: none;
   }
-  
-  .proceed-button-wrapper {
-    bottom: 160px;
+
+  .login-mobile-diamond {
+    display: block;
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    pointer-events: none;
   }
 
-  .proceed-button-text {
-    transform: translateX(10px);
-    font-size: 11px;
+  .login-back-button span,
+  .login-proceed-button span {
+    position: relative;
+    z-index: 1;
   }
 }

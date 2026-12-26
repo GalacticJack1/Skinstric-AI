@@ -91,7 +91,7 @@ const Home = () => {
                     </h1>
                 </div>
                 <div className="subtext-wrapper">
-                    <p className="headline-subtext">SKINSTRIC DEVELOPED AN A.I. THAT CREATES A HIGHLY-PERSONALIZED ROUTINE TAILORED TO WHAT YOUR SKIN NEEDS.</p>
+                    <p className="headline-subtext">Skinstric developed an A.I. that creates a highly-personalized routine tailored to what your skin needs.</p>
                 </div>
                 <div className="enter-btn-wrapper">
                     <Link to="/login" className="enter-btn">

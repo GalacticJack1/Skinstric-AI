@@ -270,7 +270,7 @@ export const Imaging = () => {
     }
 
     return (
-        <div className={`page-wrapper imaging-page ${cameraStep === 4 ? "camera-live" : ""
+        <div className={`imaging-page-wrapper ${cameraStep === 4 ? "camera-live" : ""
             }`}>
             <input
                 type="file"
@@ -295,9 +295,9 @@ export const Imaging = () => {
                     <div className="camera-wrapper">
                         <div className="Scan-wrapper">
                             <div className="scan-container">
-                                <img src={Rect4} className="rectangle rectangle1" alt="" ref={rectRef1} />
-                                <img src={Rect5} className="rectangle rectangle2" alt="" ref={rectRef2} />
-                                <img src={Rect6} className="rectangle rectangle3" alt="" ref={rectRef3} />
+                                <img src={Rect4} className="imaging-rectangle imaging-rectangle1" alt="" ref={rectRef1} />
+                                <img src={Rect5} className="imaging-rectangle imaging-rectangle2" alt="" ref={rectRef2} />
+                                <img src={Rect6} className="imaging-rectangle imaging-rectangle3" alt="" ref={rectRef3} />
                             </div>
                             <div className="scan-button-wrapper">
                                 <div className="scan-icon-container">
@@ -335,9 +335,9 @@ export const Imaging = () => {
                         </div>
                         <div className={`gallery-wrapper ${cameraStep === 2 ? "faded" : ""}`}>
                             <div className="gallery-container">
-                                <img src={Rect4} className="rectangle rectangle1" alt="" ref={rectRef4} />
-                                <img src={Rect5} className="rectangle rectangle2" alt="" ref={rectRef5} />
-                                <img src={Rect6} className="rectangle rectangle3" alt="" ref={rectRef6} />
+                                <img src={Rect4} className="imaging-rectangle imaging-rectangle1" alt="" ref={rectRef4} />
+                                <img src={Rect5} className="imaging-rectangle imaging-rectangle2" alt="" ref={rectRef5} />
+                                <img src={Rect6} className="imaging-rectangle imaging-rectangle3" alt="" ref={rectRef6} />
                                 <div className="gallery-button-wrapper">
                                     <div className="gallery-icon-container">
                                         <button className='button-wrapper'
@@ -474,18 +474,18 @@ export const Imaging = () => {
                 type="button"
                 onClick={handleBack}
                 disabled={cameraStep === 5}
-                className={`back-wrapper ${cameraStep === 4 ? "camera-back-active" : ""
-                    }`}
-            >
-                <img className="hero-button" src={ArrowLeft} alt="" />
-
-                <span className="back-text">Back</span>
-
-                <div className="mobile-back-btn">
-                    <img src={emptyRect} alt="" />
-                </div>
+                className={`imaging-back-button ${cameraStep === 4 ? "camera-back-active" : ""
+                    }`}>
+                <img
+                    className="imaging-nav-arrow"
+                    src={ArrowLeft}
+                    alt=""/>
+                <span className='imaging-back-text'>BACK</span>
+                <img
+                    className="imaging-mobile-diamond"
+                    src={emptyRect}
+                    alt=""/>
             </button>
-
         </div>
     )
 }

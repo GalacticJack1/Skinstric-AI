@@ -1,5 +1,7 @@
-.page-wrapper {
-  min-height: 90vh;
+.imaging-page-wrapper {
+  position: relative;
+  height: calc(100dvh - 76px);
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8,18 +10,6 @@
   text-align: center;
   overflow: hidden;
 }
-
-.page-wrapper.imaging-page {
-  position: relative;
-  height: calc(100dvh - 76px);
-  min-height: 0;
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
 .imaging-wrapper {
   left: 36px;
   top: 0px;
@@ -56,9 +46,23 @@
   height: 482px;
 }
 
-.rectangle {
+.imaging-rectangle {
   position: absolute;
+  height: auto;
   pointer-events: none;
+  flex-shrink: 0;
+}
+
+.imaging-rectangle1 {
+  width: 320px;
+}
+
+.imaging-rectangle2 {
+  width: 360px;
+}
+
+.imaging-rectangle3 {
+  width: 400px;
 }
 
 .scan-button-wrapper {
@@ -467,96 +471,150 @@
   margin-top: 32px;
 }
 
-.gallery-label, .scan-label {
+.gallery-label,
+.scan-label {
   font-size: 14px;
   font-weight: 400;
 }
 
-@media (max-width: 768px) {
-  .camera-wrapper {
-    flex-direction: column;
-    margin-bottom: 20px;
-    justify-content: center;
-  }
-
-  .page-wrapper {
-    position: relative;
-    width: 100%;
-  }
-
-  .preview-box {
-    width: 96px;
-    height: 96px;
-  }
-
-  .rectangle1 {
-    width: 190px;
-    height: 190px;
-  }
-
-  .rectangle2 {
-    width: 230px;
-    height: 230px;
-  }
-
-  .rectangle3 {
-    width: 270px;
-    height: 270px;
-  }
-
-  .gallery-btn {
-    width: 100px;
-    height: 100px;
-  }
-  .scan-btn {
-    width: 100px;
-    height: 100px;
-  }
-
-  .gallery-container,
-  .scan-container {
-    width: 270px;
-    height: 270px;
-  }
-
-  .imaging-wrapper {
-    left: 36px;
-    top: 8px;
-    text-align: left;
+.imaging-back-button {
     position: absolute;
-  }
+    bottom: 24px;
+    left: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border: none;
+    background: transparent;
+    color: #1a1b1c;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 5;
+}
 
-  .preview-wrapper {
-    top: 0px;
-    gap: 2px;
-  }
+.imaging-nav-arrow {
+    height: 36px;
+    transition: transform 200ms ease;
+}
 
-  .mobile-back-btn {
+.imaging-back-button:hover .imaging-nav-arrow {
+    transform: scale(1.2);
+}
+
+.imaging-mobile-diamond {
+    display: none;
+}
+
+.imaging-back-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.imaging-back-button.camera-back-active {
+    color: white;
+}
+
+.imaging-back-button.camera-back-active img {
+    filter: invert(1);
+}
+
+@media (max-width: 768px) {
+
+    .imaging-page-wrapper .camera-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        margin-bottom: 96px;
+        gap: 16px;
+    }
+
+    .scan-container,
+    .gallery-container {
+        width: 256px;
+        height: 256px;
+    }
+
+    .scan-btn,
+    .gallery-btn {
+        width: 100px;
+        height: 100px;
+    }
+
+    .imaging-rectangle1 {
+        width: min(34vw, 220px);
+    }
+
+    .imaging-rectangle2 {
+        width: min(39vw, 250px);
+    }
+
+    .imaging-rectangle3 {
+        width: min(44vw, 280px);
+    }
+
+    .imaging-wrapper {
+        top: 8px;
+        left: 36px;
+    }
+
+    .preview-wrapper {
+        top: 0;
+        gap: 2px;
+    }
+
+    .preview-box {
+        width: 96px;
+        height: 96px;
+    }
+
+    .left-stick,
+    .right-stick {
+        display: none;
+    }
+
+    .right-pointer-wrapper,
+    .left-pointer-wrapper {
+        top: calc(100% + 16px);
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: max-content;
+    }
+
+    .scan-label,
+    .gallery-label {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 24px;
+        text-align: center;
+    }
+
+    .imaging-back-button {
+        bottom: 18%;
+    }
+
+    .imaging-nav-arrow {
+        height: 56px;
+    }
+}
+
+@media (max-width: 640px) {
+
+  .imaging-mobile-diamond {
     display: flex;
     position: absolute;
-    height: 64px;
+    height: 65px;
   }
 
-  .left-stick,
-  .right-stick {
+  .imaging-nav-arrow {
     display: none;
   }
 
-  .back-wrapper {
-    bottom: 120px;
-  }
+.imaging-back-text {
+  font-size: 12px;
+  font-weight: 600;
+}
 
-  .right-pointer-wrapper {
-    transform: translateX(-120px) translateY(140px);
-  }
-
-  .left-pointer-wrapper {
-    transform: translateX(120px) translateY(10px);
-  }
-
-  .gallery-label,
-  .scan-label {
-    font-size: 12px;
-    font-weight: 400;
-  }
 }

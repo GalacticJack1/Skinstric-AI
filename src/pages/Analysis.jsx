@@ -6,11 +6,12 @@ import Rec2 from '../skinstric assets/000/Rectangle 2.svg'
 import Rec3 from '../skinstric assets/000/Rectangle 3.svg'
 import ArrowLeft from '../skinstric assets/000/buttin-icon-shrunk-left.svg'
 import ArrowRight from '../skinstric assets/000/buttin-icon-shrunk-right.svg'
+import emptyRect from '../skinstric assets/000/rect-button-no-arrow.svg'
 
 const Analysis = () => {
     return (
         <div className="div">
-            <div className='page-wrapper'>
+            <div className='analysis-page-wrapper'>
                 <div className="header-wrapper">
                     <h1 className='header-text'>A.I. ANALYSIS</h1>
                     <p className='header-subtext'>A.I. HAS ESTIMATED THE FOLLOWING. <br />
@@ -63,13 +64,16 @@ const Analysis = () => {
                     <div className="back-summary-button-wrapper">
                         <Link to="/imaging" className="page-direction-link">
                             <div className="analysis-back-wrapper ">
-                                <img src={ArrowLeft} alt="" />
-                                <span>BACK</span>
+                                <img src={ArrowLeft} className='backbutton' alt="" />
+                                <img src={emptyRect} className='mobile-button-left' alt="" />
+                                <span className='back-text'>BACK</span>
                             </div></Link>
                         <Link to="/demographics" className="page-direction-link">
                             <div className="analysis-summary-wrapper">
-                                <span>GET SUMMARY</span>
-                                <img src={ArrowRight} alt="" />
+                                <span className='summary-text'>GET SUMMARY</span>
+                                <img src={ArrowRight} className='summarybutton' alt="" />
+                                <img src={emptyRect} className='mobile-button-right' alt="" />
+                                <span className='mobile-summary-text'>SUM</span>
                             </div>
                         </Link>
 

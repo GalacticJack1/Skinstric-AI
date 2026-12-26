@@ -2,9 +2,17 @@ button {
   text-decoration: none;
 }
 
-.page-wrapper {
-  text-align: left;
-  position: relative;
+.analysis-page-wrapper {
+    position: relative;
+  height: calc(100dvh - 76px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  text-align: center;
+  overflow: hidden;
 }
 
 .header-wrapper {
@@ -169,7 +177,7 @@ flex: 1;
   padding-bottom: 48px;
   background: white;
   position: static;
-  bottom: 0;
+  bottom: 160px;
   margin-bottom: 0;
   width: 100%;
 }
@@ -177,7 +185,7 @@ flex: 1;
 .back-summary-button-wrapper {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  margin: 0 auto;
   max-width: 100%;
   padding-left: 36px;
   padding-right: 36px;
@@ -204,3 +212,83 @@ flex: 1;
     text-decoration: none;
     color: #1a1b1c;
 }
+
+.mobile-button-left {
+display: none;
+}
+
+.mobile-button-right {
+display: none;
+}
+
+.mobile-summary-text {
+  display: none;
+}
+
+.back-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+.back-summary-row {
+bottom: 160px;
+padding-top: 16px;
+position: sticky;
+margin-bottom: 0;
+}
+
+.backbutton {
+height: 48px;
+}
+
+.summarybutton {
+  height: 48px;
+}
+
+.back-summary-button-wrapper {
+  padding-left: 52px;
+  padding-right: 52px;
+}
+
+}
+
+@media (max-width: 640px) {
+
+.mobile-button-left {
+display: flex;
+height: 64px;
+}
+
+.mobile-button-right {
+display: flex;
+height: 64px;
+}
+
+.backbutton {
+display: none;
+}
+
+.summarybutton {
+display: none;
+}
+
+.summary-text {
+display: none;
+}
+
+.mobile-summary-text {
+  position: absolute;
+  display: flex;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.back-text {
+position: absolute;
+font-size: 12px;
+}
+
+}
+

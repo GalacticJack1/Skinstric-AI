@@ -106,38 +106,38 @@ export const Login = () => {
         }
     }
 
-const handleBack = () => {
-    setError("")
+    const handleBack = () => {
+        setError("")
 
-    if(step === 1) {
-        navigate("/")
+        if (step === 1) {
+            navigate("/")
+        }
+        else if (step === 2) {
+            setStep(1)
+        }
+        else if (step === 4) {
+            setStep(2)
+        }
     }
-    else if (step === 2) {
-        setStep(1)
-    }
-    else if (step ===4) {
-        setStep(2)
-    }
-}
 
 
     return (
-        <div className='page-wrapper'>
+        <div className='login-page-wrapper'>
             <div className="login-wrapper">
                 <div className='boldtext'>TO START ANALYSIS</div>
             </div>
             <div className="input-wrapper">
                 {(step === 1 || step === 2) && (
                     <div className="input-label-wrapper">
-                    <p className="bg-text">CLICK TO TYPE</p>
-                    {error && (
-                        <p className="error-text">{error}</p>
-                    )}
+                        <p className="bg-text">CLICK TO TYPE</p>
+                        {error && (
+                            <p className="error-text">{error}</p>
+                        )}
                     </div>
-                    
+
                 )}
-                
-                
+
+
                 {step === 1 && (
                     <form onSubmit={handleSubmit} noValidate>
                         <div></div>
@@ -190,34 +190,44 @@ const handleBack = () => {
                     </div>
                 )}
 
-                <img className="rectangle1 rectangle" src={Rec1} alt="" ref={rectRef1} />
-                <img className="rectangle2 rectangle" src={Rec2} alt="" ref={rectRef2} />
-                <img className="rectangle3 rectangle" src={Rec3} alt="" ref={rectRef3} />
+                <img className="login-rectangle1 login-rectangle" src={Rec1} alt="" ref={rectRef1} />
+                <img className="login-rectangle2 login-rectangle" src={Rec2} alt="" ref={rectRef2} />
+                <img className="login-rectangle3 login-rectangle" src={Rec3} alt="" ref={rectRef3} />
             </div>
-           
-                <button 
-                type="button"
-                className="back-wrapper"
-                onClick={handleBack}
-                disabled={step === 3}>
-                    <img className="hero-button" src={ArrowLeft} alt="" />
-                    <span className='back-text'>Back</span>
-                    <div className="mobile-back-btn">
-                    <img src={emptyRect} alt="" />
-                    </div>
+            <div className="login-navigation">
+
+                <button
+                    type="button"
+                    className="login-back-button"
+                    onClick={handleBack}
+                    disabled={step === 3}>
+                    <img
+                        className="login-nav-arrow"
+                        src={ArrowLeft}
+                        alt=""/>
+                    <span>BACK</span>
+                    <img
+                        className="login-mobile-diamond"
+                        src={emptyRect}
+                        alt=""/>
                 </button>
-           
-            {step === 4 && (
-                <Link to='/imaging'>
-                <div className="proceed-button-wrapper">
-                    <p className="proceed-button-text">PROCEED</p>
-                    <img className="hero-button" src={ArrowRight} alt="" />
-                    <div className="mobile-back-btn">
-                   <img src={emptyRect} alt="" />
-                    </div>
-                </div>
-                </Link>
-            )}
+                {step === 4 && (
+                    <Link
+                        to="/imaging"
+                        className="login-proceed-button"                    >
+                        <span>PROCEED</span>
+
+                        <img
+                            className="login-nav-arrow"
+                            src={ArrowRight}
+                            alt=""/>
+                        <img
+                            className="login-mobile-diamond"
+                            src={emptyRect}
+                            alt=""/>
+                    </Link>
+                )}
+            </div>
         </div>
 
     )

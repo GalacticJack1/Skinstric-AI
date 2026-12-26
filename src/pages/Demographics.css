@@ -48,7 +48,7 @@
 }
 
 .select-text {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 400;
   color: #a0a4ab;
 }
@@ -216,55 +216,211 @@
   font-weight: 400;
 }
 
-.demographics-page-wrapper .back-summary-row {
-  padding-top: 32px;
-  padding-bottom: 24px;
-  flex-shrink: 0;
-}
-
 .active-box,
 .active-box:hover {
-    background: #1a1b1c;
-    color: white;
+  background: #1a1b1c;
+  color: white;
 }
 
 .percent-section.active-row,
 .percent-section.active-row:hover {
-    background: #1a1b1c;
-    color: white;
+  background: #1a1b1c;
+  color: white;
 }
 
 .race-text,
 .age-text,
 .sex-text,
 .chart-text {
-    text-transform: capitalize;
+  text-transform: capitalize;
 }
 
 .confidence-circle {
-    width: 100%;
-    height: auto;
-    display: block;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .circle-background {
-    fill: none;
-    stroke: #c5c5c7;
-    stroke-width: 4;
+  fill: none;
+  stroke: #c5c5c7;
+  stroke-width: 4;
 }
 
 .circle-progress {
-    fill: none;
-    stroke: #1a1b1c;
-    stroke-width: 4;
-    transition: stroke-dashoffset 0.7s ease-in-out;
+  fill: none;
+  stroke: #1a1b1c;
+  stroke-width: 4;
+  transition: stroke-dashoffset 0.7s ease-in-out;
 }
 
 .circle-percentage {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: clamp(24px, 4vw, 48px);
-    font-weight: 400;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 400;
 }
+
+.mobile-select-text {
+  display: none;
+}
+
+.demographics-page-wrapper .back-home-row {
+  padding-top: 32px;
+  padding-bottom: 24px;
+  flex-shrink: 0;
+  background: white;
+  width: 100%;
+}
+
+.back-home-button-wrapper {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 100%;
+  padding-left: 36px;
+  padding-right: 36px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.analysis-home-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.demographics-back-btn {
+  height: 56px;
+}
+
+.demographics-home-btn {
+  height: 56px;
+}
+
+.demographics-mobile-back-btn {
+  display: none;
+}
+
+.demographics-mobile-home-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .demographics-page-wrapper {
+    height: calc(100dvh - 76px);
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .demographics-header-wrapper,
+  .demographics-wrapper {
+    flex-shrink: 0;
+  }
+
+  .demographics-wrapper {
+    flex-direction: column;
+    margin-top: 40px;
+  }
+
+  .demographics-header-title {
+    font-size: 36px;
+  }
+
+  .chart-text {
+    display: none;
+  }
+
+  .race-box,
+  .age-box,
+  .sex-box {
+    min-height: 0px;
+  }
+
+  .select-text {
+    display: none;
+  }
+
+  .demographics-page-wrapper .back-home-row {
+    position: sticky;
+    bottom: 80px;
+    z-index: 20;
+    background: white;
+    padding-top: 32px;
+    padding-bottom: 24px;
+    margin-bottom: 80px;
+    flex-shrink: 0;
+  }
+
+  .chart-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 24px 16px;
+  }
+
+  .chart {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    max-width: 384px;
+    margin: 0 auto;
+    gap: 16px;
+  }
+
+  .circle-wrapper {
+    width: 100%;
+    height: auto;
+  }
+
+  .mobile-select-text {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+    color: #a0a4ab;
+  }
+
+  .back-home-button-wrapper {
+    padding-left: 52px;
+    padding-right: 52px;
+  }
+}
+
+@media (max-width: 640px) {
+    .demographics-mobile-back-btn {
+    display: flex;
+    height: 56px;
+  }
+
+  .demographics-mobile-home-btn {
+    display: flex;
+    height: 56px;
+  }
+
+  .demographics-back-btn {
+    display: none;
+  }
+
+  .demographics-home-btn {
+    display: none;
+  }
+
+  .demographics-home-text {
+    position: absolute;
+  }
+
+  .demographics-back-text {
+    position: absolute;
+  }
+}
+
