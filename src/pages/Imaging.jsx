@@ -111,6 +111,7 @@ export const Imaging = () => {
 
         reader.onload = () => {
             setImage(reader.result)
+            submitImage(reader.result)
         }
 
         reader.readAsDataURL(file)
@@ -148,19 +149,19 @@ export const Imaging = () => {
         }
     }
 
-   useEffect(() => {
-    console.log("Camera step:", cameraStep)
+    useEffect(() => {
+        console.log("Camera step:", cameraStep)
 
-    if (cameraStep === 4 && videoRef.current) {
-        videoRef.current.srcObject = streamRef.current
+        if (cameraStep === 4 && videoRef.current) {
+            videoRef.current.srcObject = streamRef.current
 
-        console.log("Camera stream:", streamRef.current)
+            console.log("Camera stream:", streamRef.current)
 
-        videoRef.current.play().catch(error => {
-            console.error("Video playback failed:", error)
-        })
-    }
-}, [cameraStep])
+            videoRef.current.play().catch(error => {
+                console.error("Video playback failed:", error)
+            })
+        }
+    }, [cameraStep])
 
     const stopCamera = () => {
         requestRef.current++
@@ -177,44 +178,96 @@ export const Imaging = () => {
             videoRef.current.srcObject = null
         }
     }
-const takePicture = () => {
-    const video = videoRef.current
 
-    if (!video || !video.videoWidth || !video.videoHeight) return
+    const submitImage = async (imageData) => {
+        setCameraStep(5)
+        setCameraError("")
 
-    const canvas = document.createElement("canvas")
+        try {
+            console.log("Image type:", typeof imageData)
+            console.log("Image length:", imageData?.length)
+            console.log("Image prefix:", imageData?.slice(0, 30))
 
-    canvas.width = video.videoWidth
-    canvas.height = video.videoHeight
+            const response = await fetch(
+                "https://us-central1-frontend-simplified.cloudfunctions.net/skinstricPhaseTwo",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        image: imageData
+                    })
+                }
+            )
 
-    const context = canvas.getContext("2d")
+            if (!response.ok) {
+                const errorData = await response.text()
+                console.log("API error:", errorData)
 
-    if (!context) return
+                throw new Error("Image submission failed")
+            }
 
-    context.drawImage(
-        video,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    )
+            const result = await response.json()
 
-    const capturedImage = canvas.toDataURL("image/jpeg", 0.9)
+            if (!result.data) {
+                throw new Error("No analysis data received")
+            }
 
-    setImage(capturedImage)
+            sessionStorage.setItem(
+                "analysisResults",
+                JSON.stringify(result.data)
+            )
 
-    stopCamera()
+            alert("Image analyzed successfully!")
 
-    setCameraStep(1)
-}
-    const handleBack = () => {
-    if (cameraStep !== 1) {
-        stopCamera()
-        setCameraStep(1)
-    } else {
-        navigate("/login")
+            navigate("/analysis")
+
+        } catch (error) {
+            console.error(error)
+            setCameraError("Image analysis failed. Please try again.")
+            setCameraStep(1)
+        }
     }
-}
+
+    const takePicture = () => {
+        const video = videoRef.current
+
+        if (!video || !video.videoWidth || !video.videoHeight) return
+
+        const canvas = document.createElement("canvas")
+
+        canvas.width = video.videoWidth
+        canvas.height = video.videoHeight
+
+        const context = canvas.getContext("2d")
+
+        if (!context) return
+
+        context.drawImage(
+            video,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        )
+
+        const capturedImage = canvas.toDataURL("image/jpeg", 0.9)
+
+        setImage(capturedImage)
+
+        stopCamera()
+
+        submitImage(capturedImage)
+    }
+    const handleBack = () => {
+        if (cameraStep !== 1) {
+            stopCamera()
+            setCameraStep(1)
+        } else {
+            navigate("/login")
+        }
+    }
 
     return (
         <div className={`page-wrapper imaging-page ${cameraStep === 4 ? "camera-live" : ""
@@ -226,6 +279,11 @@ const takePicture = () => {
                 onChange={handleImageUpload}
                 style={{ display: "none" }}
             />
+            {cameraError && (
+                <p className="error-text">
+                    {cameraError}
+                </p>
+            )}
             {cameraStep <= 2 && (
                 <>
                     <div className="imaging-wrapper">
@@ -299,18 +357,18 @@ const takePicture = () => {
                             </div>
                         </div>
                     </div>
-                    <div className={`preview-wrapper ${cameraStep === 2 ? "faded" : ""}`}>
-                        <h1 className='preview-text'>
-                            Preview
-                        </h1>
-                        <div className="preview-box">
-                            {image && (
-                                <img src={image} alt='Selected Preview' />
-                            )}
-                        </div>
-
-                    </div>
                 </>
+            )}
+            {(cameraStep <= 2 || cameraStep === 5) && (
+                <div className="preview-wrapper">
+                    <h1 className="preview-text">Preview</h1>
+
+                    <div className="preview-box">
+                        {image && (
+                            <img src={image} alt="Selected Preview" />
+                        )}
+                    </div>
+                </div>
             )}
             {cameraStep === 3 && (
                 <div className="camera-setup-wrapper">
@@ -349,51 +407,84 @@ const takePicture = () => {
                     </div>
                 </div>
             )}
-{cameraStep === 4 && (
-    <div className="live-camera-wrapper">
+            {cameraStep === 4 && (
+                <div className="live-camera-wrapper">
 
-        <video
-            ref={videoRef}
-            className="live-camera-video"
-            autoPlay
-            playsInline
-            muted
-        />
+                    <video
+                        ref={videoRef}
+                        className="live-camera-video"
+                        autoPlay
+                        playsInline
+                        muted
+                    />
 
-        <button
-            className="capture-button"
-            onClick={takePicture}
-        >
-            <span>TAKE PICTURE</span>
-            <img src={ScanBtn} alt="" />
-        </button>
+                    <button
+                        className="capture-button"
+                        onClick={takePicture}
+                    >
+                        <span>TAKE PICTURE</span>
+                        <img src={ScanBtn} alt="" />
+                    </button>
 
-        <div className="camera-instructions">
-            <p>TO GET BETTER RESULTS MAKE SURE TO HAVE</p>
-            <div className="instruction-list">
-                <span>◇ NEUTRAL EXPRESSION</span>
-                <span>◇ FRONTAL POSE</span>
-                <span>◇ ADEQUATE LIGHTING</span>
-            </div>
-        </div>
+                    <div className="camera-instructions">
+                        <p>TO GET BETTER RESULTS MAKE SURE TO HAVE</p>
+                        <div className="instruction-list">
+                            <span>◇ NEUTRAL EXPRESSION</span>
+                            <span>◇ FRONTAL POSE</span>
+                            <span>◇ ADEQUATE LIGHTING</span>
+                        </div>
+                    </div>
 
-    </div>
-)}
-           <button
-    type="button"
-    onClick={handleBack}
-    className={`back-wrapper ${
-        cameraStep === 4 ? "camera-back-active" : ""
-    }`}
->
-    <img className="hero-button" src={ArrowLeft} alt="" />
+                </div>
+            )}
+            {cameraStep === 5 && (
+                <div className="analysis-loading-wrapper">
 
-    <span className="back-text">Back</span>
+                    <img
+                        src={Rect4}
+                        className="setup-rectangle setup-rect1"
+                        alt=""
+                    />
 
-    <div className="mobile-back-btn">
-        <img src={emptyRect} alt="" />
-    </div>
-</button>
+                    <img
+                        src={Rect5}
+                        className="setup-rectangle setup-rect2"
+                        alt=""
+                    />
+
+                    <img
+                        src={Rect6}
+                        className="setup-rectangle setup-rect3"
+                        alt=""
+                    />
+
+                    <div className="analysis-loading-content">
+                        <p>PREPARING YOUR ANALYSIS...</p>
+
+                        <div className="loading-dots">
+                            <span className="dot"></span>
+                            <span className="dot"></span>
+                            <span className="dot"></span>
+                        </div>
+                    </div>
+
+                </div>
+            )}
+            <button
+                type="button"
+                onClick={handleBack}
+                disabled={cameraStep === 5}
+                className={`back-wrapper ${cameraStep === 4 ? "camera-back-active" : ""
+                    }`}
+            >
+                <img className="hero-button" src={ArrowLeft} alt="" />
+
+                <span className="back-text">Back</span>
+
+                <div className="mobile-back-btn">
+                    <img src={emptyRect} alt="" />
+                </div>
+            </button>
 
         </div>
     )

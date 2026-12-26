@@ -1,0 +1,270 @@
+.demographics-page-wrapper {
+  position: relative;
+  min-height: calc(100dvh - 76px);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  overflow: hidden;
+  width: 100%;
+}
+
+.demographics-header-wrapper {
+  text-align: left;
+  padding: 12px 36px;
+}
+
+.demographics-header-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  margin-bottom: 4px;
+}
+.demographics-header-title {
+  font-size: 72px;
+  font-weight: 400;
+}
+
+.demographics-header-subtext {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.demographics-wrapper {
+  margin-top: auto;
+  gap: 16px;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: center;
+  padding: 0 36px;
+  align-items: stretch;
+}
+
+.RAS-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 12%;
+  gap: 12px;
+}
+
+.select-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #a0a4ab;
+}
+
+.race-box {
+  padding: 12px;
+  cursor: pointer;
+  background: #f3f3f4;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid;
+  flex-direction: column;
+}
+
+.race-text {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.race-header {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.age-box {
+  padding: 12px;
+  cursor: pointer;
+  background: #f3f3f4;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid;
+  flex-direction: column;
+}
+
+.age-text {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.age-header {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sex-box {
+  padding: 12px;
+  cursor: pointer;
+  background: #f3f3f4;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid;
+  flex-direction: column;
+}
+
+.sex-text {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sex-header {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.race-box:hover,
+.age-box:hover,
+.sex-box:hover {
+  background: #e1e1e2;
+}
+
+.race-box,
+.age-box,
+.sex-box {
+  flex: none;
+  min-height: 100px;
+}
+
+.chart-wrapper {
+  position: relative;
+  background: #f3f3f4;
+  padding: 16px;
+  flex: 1;
+  min-height: 57vh;
+  min-width: 0;
+  border-top: 1px solid;
+}
+
+.chart-text {
+  font-size: 40px;
+  margin-bottom: 8px;
+  left: 20px;
+  top: 8px;
+  position: absolute;
+}
+
+.chart {
+  position: absolute;
+  width: 100%;
+  max-width: 384px;
+  margin-bottom: 16px;
+  right: 20px;
+  bottom: 8px;
+}
+
+.circle-wrapper {
+  width: 100%;
+  height: 100%;
+  max-height: 384px;
+  position: relative;
+  transform-origin: center;
+}
+
+.percentage-wrapper {
+  background: #f3f3f4;
+  flex: 0 0 24%;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-top: 1px solid;
+}
+
+.percentage-header {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 16px;
+  padding-right: 16px;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.percentage-header h4 {
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.percent-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding-left: 16px;
+  padding-right: 16px;
+  cursor: pointer;
+}
+
+.percent-section:hover {
+  background: #e1e1e2;
+}
+
+.p-section-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.small-rect {
+  height: 12px;
+  width: 12px;
+}
+
+.p-section-title {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.demographics-page-wrapper .back-summary-row {
+  padding-top: 32px;
+  padding-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.active-box,
+.active-box:hover {
+    background: #1a1b1c;
+    color: white;
+}
+
+.percent-section.active-row,
+.percent-section.active-row:hover {
+    background: #1a1b1c;
+    color: white;
+}
+
+.race-text,
+.age-text,
+.sex-text,
+.chart-text {
+    text-transform: capitalize;
+}
+
+.confidence-circle {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.circle-background {
+    fill: none;
+    stroke: #c5c5c7;
+    stroke-width: 4;
+}
+
+.circle-progress {
+    fill: none;
+    stroke: #1a1b1c;
+    stroke-width: 4;
+    transition: stroke-dashoffset 0.7s ease-in-out;
+}
+
+.circle-percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 400;
+}

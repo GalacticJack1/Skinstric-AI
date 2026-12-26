@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import Rec1 from '../skinstric assets/000/Rectangle 1.svg'
 import Rec2 from '../skinstric assets/000/Rectangle 2.svg'
 import Rec3 from '../skinstric assets/000/Rectangle 3.svg'
+import ArrowLeft from '../skinstric assets/000/buttin-icon-shrunk-left.svg'
+import ArrowRight from '../skinstric assets/000/buttin-icon-shrunk-right.svg'
 
 const Analysis = () => {
     return (
@@ -24,42 +26,34 @@ const Analysis = () => {
                         </div>
                         <div className="diamond-wrapper">
                             <div className="diamond-inner-wrapper">
-                                <img className="diamond2" src={Rec2} alt="" />
+                                <img className="diamond2" src={Rec1} alt="" />
                             </div>
                         </div>
                         <div className="diamond-wrapper">
                             <div className="diamond-inner-wrapper">
-                                <img className="diamond3" src={Rec3} alt="" />
+                                <img className="diamond3" src={Rec1} alt="" />
                             </div>
                         </div>
                         <div className="grid-wrapper">
                             <div className="grid-button-wrapper-demo">
-                                <Link to="/demographics">
-                                    <button className='grid-button-demo'>
-                                        <span className='button-text'>DEMOGRAPHICS</span>
-                                    </button>
+                                <Link to="/demographics" className='grid-button-demo'>                                    
+                                        <span className='button-text'>DEMOGRAPHICS</span>                                    
                                 </Link>
                             </div>
-                            <div className="grid-button-wrapper-cos">
-                                <a>
+                            <div className="grid-button-wrapper-cos">                                
                                     <button className='grid-button'>
                                         <span className='button-text'>COSMETIC CONCERNS</span>
-                                    </button>
-                                </a>
+                                    </button>                               
                             </div>
-                            <div className="grid-button-wrapper-skin">
-                                <a>
+                            <div className="grid-button-wrapper-skin">                                
                                     <button className='grid-button'>
-                                        <span className='button-text'>SKIN TYPE DETAILS</span>
-                                    </button>
-                                </a>
+                                        <span className='skin-button-text'>SKIN TYPE DETAILS</span>
+                                    </button>                                
                             </div>
-                            <div className="grid-button-wrapper-weather">
-                                <a>
+                            <div className="grid-button-wrapper-weather">                                
                                     <button className='grid-button'>
                                         <span className='button-text'>WEATHER</span>
-                                    </button>
-                                </a>
+                                    </button>                                
                             </div>
 
                         </div>
@@ -67,13 +61,15 @@ const Analysis = () => {
                 </div>
                 <div className="back-summary-row">
                     <div className="back-summary-button-wrapper">
-                        <Link to="/imaging">
-                            <div>
+                        <Link to="/imaging" className="page-direction-link">
+                            <div className="analysis-back-wrapper ">
+                                <img src={ArrowLeft} alt="" />
                                 <span>BACK</span>
                             </div></Link>
-                        <Link to="/demographics">
-                            <div className="">
+                        <Link to="/demographics" className="page-direction-link">
+                            <div className="analysis-summary-wrapper">
                                 <span>GET SUMMARY</span>
+                                <img src={ArrowRight} alt="" />
                             </div>
                         </Link>
 
